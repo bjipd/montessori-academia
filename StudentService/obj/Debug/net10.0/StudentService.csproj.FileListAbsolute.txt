@@ -34,3 +34,4 @@
 /Users/user/Desktop/MyDotnetApps/microservice_prod/School/StudentService/bin/Debug/net10.0/Swashbuckle.AspNetCore.Swagger.dll
 /Users/user/Desktop/MyDotnetApps/microservice_prod/School/StudentService/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerGen.dll
 /Users/user/Desktop/MyDotnetApps/microservice_prod/School/StudentService/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+/Users/user/Desktop/MyDotnetApps/microservice_prod/School/StudentService/obj/Debug/net10.0/StudentService.sourcelink.json
