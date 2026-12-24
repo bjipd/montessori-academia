@@ -1,0 +1,3 @@
+# Local build output. Without this, your Mac's compiled files get copied in and can conflict.
+bin/
+obj/

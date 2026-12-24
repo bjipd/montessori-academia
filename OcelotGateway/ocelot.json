@@ -1,56 +1,35 @@
 {
-    "GlobalConfiguration": {
-        "BaseUrl": "http://localhost:5003"
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:5003"
+  },
+  "Routes": [
+    {
+      "UpstreamPathTemplate": "/teachers",
+      "UpstreamHttpMethod": [ "Get" ],
+      "DownstreamPathTemplate": "/api/teacher",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "teacher-service", "Port": 8080 } ]
     },
-    "Routes" : 
-    [
-        {
-            "UpstreamPathTemplate": "/gateway/students",
-            "UpstreamHttpMethod": [ "Get" ],
-            "DownstreamPathTemplate": "/api/student",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5200
-                }   
-            ]
-        },
-        {
-            "UpstreamPathTemplate": "/gateway/students/{id}",
-            "UpstreamHttpMethod": [ "Get" ],
-            "DownstreamPathTemplate": "/api/student/{id}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5200
-                }   
-            ]
-        },
-        {
-            "UpstreamPathTemplate": "/gateway/teachers",
-            "UpstreamHttpMethod": [ "Get" ],
-            "DownstreamPathTemplate": "/api/teacher",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5300
-                }   
-            ]
-        },
-        {
-            "UpstreamPathTemplate": "/gateway/teachers/{id}",
-            "UpstreamHttpMethod": [ "Get" ],
-            "DownstreamPathTemplate": "/api/teacher/{id}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5300
-                }   
-            ]
-        }
-    ]
+    {
+      "UpstreamPathTemplate": "/teachers/{everything}",
+      "UpstreamHttpMethod": [ "Get" ],
+      "DownstreamPathTemplate": "/api/teacher/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "teacher-service", "Port": 8080 } ]
+    },
+    {
+      "UpstreamPathTemplate": "/students",
+      "UpstreamHttpMethod": [ "Get" ],
+      "DownstreamPathTemplate": "/api/student",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "student-service", "Port": 8080 } ]
+    },
+    {
+      "UpstreamPathTemplate": "/students/{everything}",
+      "UpstreamHttpMethod": [ "Get" ],
+      "DownstreamPathTemplate": "/api/student/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [ { "Host": "student-service", "Port": 8080 } ]
+    }
+  ]
 }
