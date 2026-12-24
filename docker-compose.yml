@@ -1,0 +1,39 @@
+# The list of containers to run; each entry is one service.
+services:
+
+  # Name of the first container. Other containers reach it by this name.
+  teacher-service:
+    # Build the image from the Dockerfile inside this folder.
+    build: ./TeacherService
+    image: bjipd/montessori-academia:teacher
+    # Map your Mac's port 5001 to the container's 8080, for direct testing.
+    ports:
+      - "5001:8080"
+    
+
+  student-service:
+    # Build from the StudentService folder.
+    build: ./StudentService
+    image: bjipd/montessori-academia:student
+    # Map host 5002 to container 8080.
+    ports:
+      - "5002:8080"
+    # Environment variables set inside the container.
+    environment:
+      # Overrides the "TeacherServiceUrl" setting in your code; no localhost here.
+      - TeacherServiceUrl=http://teacher-service:8080
+    # Start teacher-service first. This is start order only, not "ready to serve".
+    depends_on:
+      - teacher-service
+
+  gateway:
+    # Build from the gateway folder.
+    build: ./OcelotGateway
+    image: bjipd/montessori-academia:gateway
+    # The front door: your clients use http://localhost:5003.
+    ports:
+      - "5003:8080"
+    # Start both services before the gateway.
+    depends_on:
+      - teacher-service
+      - student-service
